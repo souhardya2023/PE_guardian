@@ -14,7 +14,8 @@
     "test:scanner": "node --test tests/local-scanner.test.js",
     "test": "node --test tests/*.test.js",
     "eval:detection": "node tests/detection-eval.js",
-    "dist:win": "npm run build && node tools/build-sigcheck.js --verify-only && electron-builder --win nsis"
+    "dist:win": "npm run build && node tools/build-sigcheck.js --verify-only && electron-builder --win nsis",
+    "dist:linux": "npm run build && electron-builder --linux --config electron-builder.linux.yml"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
