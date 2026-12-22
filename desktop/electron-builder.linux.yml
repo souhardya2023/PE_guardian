@@ -1,0 +1,33 @@
+# Linux packaging config (AppImage + deb). Windows config stays in electron-builder.yml.
+appId: com.peguardian.desktop
+productName: PE Guardian
+copyright: Copyright © 2026 PE Guardian
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: ../frontend/out
+    to: web
+  # Authenticode helper (.exe) is Windows-only and intentionally NOT bundled on Linux.
+  - from: ../backend/src/utils/peParser.js
+    to: analysis/utils/peParser.js
+  - from: ../backend/src/services/peAnalyser.service.js
+    to: analysis/services/peAnalyser.service.js
+  - from: ../backend/src/services/mlInference.service.js
+    to: analysis/services/mlInference.service.js
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  category: Security
+  icon: assets/icon.png
+  maintainer: PE Guardian <noreply@example.com>
+  syncDesktopName: true
+  synopsis: Static PE malware analysis workstation
+extraMetadata:
+  homepage: https://github.com/Sagnik-23/FinalYear26
+  desktopName: pe-guardian-desktop.desktop
