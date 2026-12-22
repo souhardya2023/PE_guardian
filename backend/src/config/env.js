@@ -34,6 +34,8 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || "",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   corsOrigins: parseOrigins(process.env.CORS_ORIGINS),
+  // Opt-in: allow http://127.0.0.1:<any port> / http://localhost:<any port> (packaged desktop app uses an ephemeral port)
+  corsAllowLoopback: process.env.CORS_ALLOW_LOOPBACK === "true",
   maxUploadSizeMb: parsePositiveInt(process.env.MAX_UPLOAD_SIZE_MB, 20, 1, 100),
   sampleStorageDir: path.resolve(BACKEND_ROOT, process.env.SAMPLE_STORAGE_DIR || "quarantine"),
   keepUploadedSamples: process.env.KEEP_UPLOADED_SAMPLES === "true",

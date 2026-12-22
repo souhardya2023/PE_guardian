@@ -88,6 +88,11 @@ export const analyzePEFile = async (req, res) => {
     // Enforce magic-byte / header validation (do not trust extension or MIME type alone)
     const peValidation = validatePEBuffer(fileBuffer);
     if (!peValidation.valid) {
+      // Remove the rejected temp sample BEFORE responding so the file is gone
+      // by the time the client receives the 400 (avoids a response/cleanup race).
+      if (!env.keepUploadedSamples) {
+        await safeRemoveQuarantineFile(tempFilePath);
+      }
       return res.status(400).json({
         success: false,
         message: `Invalid Windows PE file: ${peValidation.reason}`,

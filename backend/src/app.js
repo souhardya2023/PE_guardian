@@ -25,6 +25,9 @@ app.use(
       if (env.corsOrigins.includes(origin)) {
         return callback(null, true);
       }
+      if (env.corsAllowLoopback && /^http:\/\/(127\.0\.0\.1|localhost):\d{1,5}$/.test(origin)) {
+        return callback(null, true);
+      }
       const err = new Error("CORS origin not allowed");
       err.status = 403;
       return callback(err);
